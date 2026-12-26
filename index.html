@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#03010c" />
+    <meta
+      name="description"
+      content="Una sorpresa especial para Diana: una carta escrita entre estrellas y fuegos artificiales."
+    />
+    <title>Entre tú y yo ✨ Para Diana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Dancing+Script:wght@500;700&family=Quicksand:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Fondo cósmico profundo -->
+    <div class="cosmos-backdrop" aria-hidden="true">
+      <div class="nebula-layer nebula-one"></div>
+      <div class="nebula-layer nebula-two"></div>
+      <div class="cosmic-vignette"></div>
+    </div>
+
+    <div class="dusk-layer" id="duskLayer" aria-hidden="true">
+      <div class="sunset-sun"></div>
+      <div class="dusk-horizon"></div>
+    </div>
+
+    <div class="pointer-glow" id="pointerGlow" aria-hidden="true"></div>
+    <div class="story-moon" id="storyMoon" aria-hidden="true"></div>
+
+    <!-- Canvas 1: Galaxia espiral procedural, planeta, constelaciones, estrellas y estrellas fugaces -->
+    <canvas id="spaceCanvas" aria-hidden="true"></canvas>
+
+    <!-- Canvas 2: Fuegos artificiales multicapa, ondas de choque, chispas y polvo estelar -->
+    <canvas id="fireworksCanvas" aria-label="Galaxia con fuegos artificiales interactivos"></canvas>
+
+    <!-- Portada principal -->
+    <main class="stage" id="mainStage">
+      <div class="badge-year">
+        <span class="badge-dot" aria-hidden="true">✦</span>
+        <span>Una sorpresa para Diana</span>
+        <span class="badge-dot" aria-hidden="true">✦</span>
+      </div>
+
+      <h1 class="hero-title" id="heroTitle">Feliz Año Nuevo 2027</h1>
+
+      <div class="phrase-box">
+        <p class="short-phrase" id="shortPhrase"></p>
+      </div>
+
+      <div class="envelope-wrap">
+        <button
+          class="envelope-btn"
+          id="openLetterBtn"
+          type="button"
+          aria-label="Abrir la carta de Año Nuevo"
+        >
+          <span class="envelope-glow" aria-hidden="true"></span>
+          <span class="envelope-orbit orbit-1" aria-hidden="true">✦</span>
+          <span class="envelope-orbit orbit-2" aria-hidden="true">✧</span>
+          <span class="envelope-orbit orbit-3" aria-hidden="true">✦</span>
+
+          <span class="envelope-shell">
+            <span class="envelope-letter-peek" aria-hidden="true">
+              <span class="peek-line short"></span>
+              <span class="peek-line"></span>
+              <span class="peek-line medium"></span>
+            </span>
+            <span class="envelope-pocket" aria-hidden="true"></span>
+            <span class="envelope-flap" aria-hidden="true"></span>
+            <span class="wax-seal" aria-hidden="true">✦</span>
+          </span>
+        </button>
+
+        <div class="envelope-label">✉️ Toca el sobre para abrir tu carta</div>
+        <div class="tap-hint">Toca cualquier parte de la galaxia para lanzar fuegos artificiales</div>
+      </div>
+    </main>
+
+    <!-- Lugar especial para la carta -->
+    <section
+      class="letter-overlay"
+      id="letterOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="letterHeading"
+    >
+      <article class="letter-card">
+        <span class="corner-ornament tl" aria-hidden="true">✦</span>
+        <span class="corner-ornament tr" aria-hidden="true">✦</span>
+        <span class="corner-ornament bl" aria-hidden="true">✦</span>
+        <span class="corner-ornament br" aria-hidden="true">✦</span>
+
+        <header class="letter-header">
+          <div class="letter-meta">
+            <div class="letter-date" id="letterDate">Año Nuevo · 2027</div>
+            <h2 class="letter-heading" id="letterHeading">La carta que por fin llega a tus manos</h2>
+          </div>
+          <button class="close-btn" id="closeLetterBtn" type="button" aria-label="Cerrar carta">×</button>
+        </header>
+
+        <div class="letter-scroll" id="letterScroll">
+          <div class="letter-progress" aria-hidden="true"><span id="letterProgressBar"></span></div>
+          <div class="letter-greeting" id="letterGreeting"></div>
+          <div class="letter-body" id="letterBody"></div>
+          <div class="letter-signature">
+            <div class="letter-closing" id="letterClosing"></div>
+            <div class="letter-author" id="letterAuthor"></div>
+          </div>
+        </div>
+
+        <footer class="letter-footer">
+          <button class="ctrl-btn" id="backToSkyBtn" type="button">🌌 Ver la galaxia</button>
+          <button class="ctrl-btn primary" id="celebrateInsideBtn" type="button">
+            🎆 Gran Final de Fuegos
+          </button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Barra flotante inferior -->
+    <nav class="controls-bar" aria-label="Controles de la celebración">
+      <button class="ctrl-btn primary" id="grandFinaleBtn" type="button">🎆 Lluvia de Fuegos</button>
+      <button class="ctrl-btn" id="toggleLetterBarBtn" type="button">💌 Leer Carta</button>
+      <button class="ctrl-btn" id="soundToggleBtn" type="button">🔇 Sonido</button>
+    </nav>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
